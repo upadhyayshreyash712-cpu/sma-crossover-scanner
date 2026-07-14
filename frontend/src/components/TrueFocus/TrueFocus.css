@@ -1,0 +1,39 @@
+.focus-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  position: relative;
+  justify-content: center;
+}
+.focus-word {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  transition: filter 0.6s cubic-bezier(0.25, 1, 0.5, 1), color 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: filter, transform;
+}
+.focus-word.active {
+  filter: blur(0px) !important;
+  color: #fff;
+  transform: scale(1.05);
+}
+.focus-frame {
+  position: absolute;
+  border: 2px solid var(--border-color, green);
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: 0 0 20px var(--glow-color, rgba(0,255,0,0.6)),
+              inset 0 0 20px var(--glow-color, rgba(0,255,0,0.3));
+  will-change: left, top, width, height, opacity;
+}
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--border-color, green);
+  transition: all 0.3s ease;
+}
+.corner.top-left { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid; border-radius: 6px 0 0 0; }
+.corner.top-right { top: -2px; right: -2px; border-top: 3px solid; border-right: 3px solid; border-radius: 0 6px 0 0; }
+.corner.bottom-left { bottom: -2px; left: -2px; border-bottom: 3px solid; border-left: 3px solid; border-radius: 0 0 0 6px; }
+.corner.bottom-right { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid; border-radius: 0 0 6px 0; }

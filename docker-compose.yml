@@ -1,0 +1,14 @@
+services:
+  scanner:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - scanner-data:/app/data
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    restart: unless-stopped
+
+volumes:
+  scanner-data:

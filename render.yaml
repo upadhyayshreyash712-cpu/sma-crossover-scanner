@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sma-scanner
+    env: docker
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+    healthCheckPath: /api/stats
